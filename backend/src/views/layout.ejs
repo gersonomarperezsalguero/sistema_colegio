@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Sistema Académico – Colegio</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body class="light">
+  <header class="navbar">
+    <div class="logo">🎓 Colegio Futuro Brillante</div>
+    <nav class="nav-links" id="navLinks">
+      <ul>
+        <li><a href="/students">Estudiantes</a>
+          <ul class="dropdown">
+            <li><a href="/students/new">➕ Nuevo Estudiante</a></li>
+          </ul>
+        </li>
+        <li><a href="/teachers">Docentes</a>
+          <ul class="dropdown">
+            <li><a href="/teachers/new">➕ Nuevo Docente</a></li>
+          </ul>
+        </li>
+        <li><a href="/courses">Cursos</a>
+          <ul class="dropdown">
+            <li><a href="/courses/new">➕ Nuevo Curso</a></li>
+          </ul>
+        </li>
+        <li><a href="/attendance">Asistencia</a></li>
+        <li><a href="/grades">Calificaciones</a></li>
+      </ul>
+    </nav>
+    <div class="actions">
+      <button class="hamburger" onclick="toggleMenu()">☰</button>
+      <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <%- body %>
+  </main>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('show');
+    }
+
+    function toggleTheme() {
+      const body = document.body;
+      body.classList.toggle('dark');
+      body.classList.toggle('light');
+
+      // Guardar preferencia en localStorage
+      if (body.classList.contains('dark')) {
+        localStorage.setItem('theme', 'dark');
+        document.querySelector('.theme-toggle').textContent = "☀️";
+      } else {
+        localStorage.setItem('theme', 'light');
+        document.querySelector('.theme-toggle').textContent = "🌙";
+      }
+    }
+
+    // Al cargar, usar la preferencia guardada
+    window.onload = () => {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.body.classList.add(savedTheme);
+      document.querySelector('.theme-toggle').textContent = savedTheme === 'dark' ? "☀️" : "🌙";
+    };
+  </script>
+</body>
+</html>

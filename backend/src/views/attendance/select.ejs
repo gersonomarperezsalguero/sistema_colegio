@@ -1,0 +1,16 @@
+<h2>Registrar Asistencia</h2>
+
+<form method="post" action="/attendance/list">
+  <label>Curso:</label><br>
+  <select name="course_id" required>
+    <option value="">-- Seleccione --</option>
+    <% courses.forEach(c => { %>
+      <option value="<%= c.id %>"><%= c.nombre %> - <%= c.grado %> <%= c.seccion %></option>
+    <% }) %>
+  </select><br><br>
+
+  <label>Fecha:</label><br>
+  <input type="date" name="fecha" required><br><br>
+
+  <button type="submit">Continuar</button>
+</form>

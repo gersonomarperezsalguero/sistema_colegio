@@ -1,0 +1,34 @@
+<h2>Asistencia - <%= course.nombre %> (<%= course.grado %> <%= course.seccion %>)</h2>
+<p>Fecha: <%= fecha %></p>
+
+<form method="post" action="/attendance/save">
+  <input type="hidden" name="course_id" value="<%= course.id %>">
+  <input type="hidden" name="fecha" value="<%= fecha %>">
+
+  <table border="1" cellpadding="5">
+    <tr>
+      <th>Estudiante</th>
+      <th>Estado</th>
+      <th>Justificación</th>
+    </tr>
+    <% students.forEach(s => { %>
+      <tr>
+        <td><%= s.nombre %></td>
+        <td>
+          <select name="asistencias[][estado]">
+            <option value="Presente">Presente</option>
+            <option value="Ausente">Ausente</option>
+            <option value="Tarde">Tarde</option>
+            <option value="Justificado">Justificado</option>
+          </select>
+          <input type="hidden" name="asistencias[][student_id]" value="<%= s.id %>">
+        </td>
+        <td>
+          <input type="text" name="asistencias[][justificacion]" placeholder="(opcional)">
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+  <br>
+  <button type="submit">Guardar Asistencia</button>
+</form>

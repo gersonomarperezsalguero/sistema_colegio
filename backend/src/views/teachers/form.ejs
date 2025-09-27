@@ -1,0 +1,18 @@
+<h2>Nuevo Docente</h2>
+
+<form method="post" action="/teachers">
+  <label>Nombre:</label><br>
+  <input type="text" name="nombre" value="<%= form.nombre || '' %>"><br>
+  <% errors.filter(e => e.param==='nombre').forEach(e => { %>
+    <p style="color:red"><%= e.msg %></p>
+  <% }) %>
+
+  <label>Email:</label><br>
+  <input type="email" name="email" value="<%= form.email || '' %>"><br>
+  <% errors.filter(e => e.param==='email').forEach(e => { %>
+    <p style="color:red"><%= e.msg %></p>
+  <% }) %>
+
+  <br>
+  <button type="submit">Guardar</button>
+</form>

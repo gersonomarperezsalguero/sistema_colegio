@@ -1,0 +1,193 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Fondo general */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f6fa;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2c3e50;
+  padding: 10px 20px;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-links ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links ul li {
+  position: relative;
+}
+
+.nav-links ul li a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 12px;
+  display: block;
+  transition: background 0.3s;
+}
+
+.nav-links ul li a:hover {
+  background: #34495e;
+  border-radius: 6px;
+}
+
+/* Dropdown */
+.nav-links ul li .dropdown {
+  display: none;
+  position: absolute;
+  background: #34495e;
+  top: 40px;
+  left: 0;
+  min-width: 180px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.nav-links ul li:hover .dropdown {
+  display: block;
+}
+
+.dropdown li a {
+  padding: 10px;
+}
+
+/* Botón hamburguesa (móvil) */
+.hamburger {
+  display: none;
+  font-size: 24px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* Contenido principal */
+.content {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    width: 100%;
+    background: #2c3e50;
+    position: absolute;
+    top: 60px;
+    left: 0;
+  }
+
+  .nav-links ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav-links ul li {
+    text-align: center;
+  }
+
+  .nav-links.show {
+    display: block;
+  }
+
+  .hamburger {
+    display: block;
+  }
+}
+
+/* -------- Temas -------- */
+body.light {
+  background: #f5f6fa;
+  color: #333;
+}
+
+body.dark {
+  background: #1e1e2f;
+  color: #f5f6fa;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2c3e50;
+  padding: 10px 20px;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+body.dark .navbar {
+  background: #111827;
+}
+
+/* Enlaces */
+.nav-links ul li a {
+  color: white;
+}
+body.dark .nav-links ul li a:hover {
+  background: #374151;
+}
+
+/* Dropdown */
+.nav-links ul li .dropdown {
+  background: #34495e;
+}
+body.dark .nav-links ul li .dropdown {
+  background: #1f2937;
+}
+
+/* Botón tema */
+.theme-toggle {
+  font-size: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: white;
+  margin-left: 10px;
+}
+
+/* Contenido */
+.content {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+}
+
+body.dark .content {
+  background: #2d2d3f;
+  color: #f5f6fa;
+}

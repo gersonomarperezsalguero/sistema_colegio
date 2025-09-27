@@ -1,0 +1,24 @@
+<h2>Nuevo Estudiante</h2>
+
+<form method="post" action="/students">
+  <label>Código:</label><br>
+  <input type="text" name="codigo" value="<%= form.codigo || '' %>"><br>
+  <% errors.filter(e => e.param==='codigo').forEach(e => { %><p style="color:red"><%= e.msg %></p><% }) %>
+
+  <label>Nombre:</label><br>
+  <input type="text" name="nombre" value="<%= form.nombre || '' %>"><br>
+  <% errors.filter(e => e.param==='nombre').forEach(e => { %><p style="color:red"><%= e.msg %></p><% }) %>
+
+  <label>Grado:</label><br>
+  <input type="text" name="grado" value="<%= form.grado || '' %>"><br>
+
+  <label>Sección:</label><br>
+  <input type="text" name="seccion" value="<%= form.seccion || '' %>"><br>
+
+  <label>Email del Padre/Tutor:</label><br>
+  <input type="email" name="email_padre" value="<%= form.email_padre || '' %>"><br>
+  <% errors.filter(e => e.param==='email_padre').forEach(e => { %><p style="color:red"><%= e.msg %></p><% }) %>
+
+  <br>
+  <button type="submit">Guardar</button>
+</form>

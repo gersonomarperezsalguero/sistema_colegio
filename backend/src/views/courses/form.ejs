@@ -1,0 +1,25 @@
+<h2>Nuevo Curso</h2>
+
+<form method="post" action="/courses">
+  <label>Nombre:</label><br>
+  <input type="text" name="nombre" value="<%= form.nombre || '' %>"><br>
+  <% errors.filter(e => e.param==='nombre').forEach(e => { %><p style="color:red"><%= e.msg %></p><% }) %>
+
+  <label>Grado:</label><br>
+  <input type="text" name="grado" value="<%= form.grado || '' %>"><br>
+
+  <label>Sección:</label><br>
+  <input type="text" name="seccion" maxlength="1" value="<%= form.seccion || '' %>"><br>
+
+  <label>Docente:</label><br>
+  <select name="teacher_id">
+    <option value="">-- Seleccione --</option>
+    <% teachers.forEach(t => { %>
+      <option value="<%= t.id %>" <%= form.teacher_id == t.id ? 'selected' : '' %>><%= t.nombre %></option>
+    <% }) %>
+  </select><br>
+  <% errors.filter(e => e.param==='teacher_id').forEach(e => { %><p style="color:red"><%= e.msg %></p><% }) %>
+
+  <br>
+  <button type="submit">Guardar</button>
+</form>

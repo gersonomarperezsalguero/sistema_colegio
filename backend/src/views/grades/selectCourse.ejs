@@ -1,0 +1,11 @@
+<h2>Seleccionar Curso para Calificaciones</h2>
+
+<form method="get" action="/grades/<%= courses[0]?.id || '' %>/1">
+  <label>Curso:</label>
+  <select name="course_id" onchange="location=this.value">
+    <option value="">-- Seleccione --</option>
+    <% courses.forEach(c => { %>
+      <option value="/grades/<%= c.id %>/1"><%= c.nombre %> - <%= c.grado %> <%= c.seccion %></option>
+    <% }) %>
+  </select>
+</form>

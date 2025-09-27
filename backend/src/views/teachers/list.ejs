@@ -1,0 +1,24 @@
+<h2>Lista de Docentes</h2>
+
+<% if (message) { %><p style="color:green;"><%= message %></p><% } %>
+
+<a href="/teachers/new">➕ Nuevo Docente</a>
+
+<table border="1" cellpadding="5">
+  <tr>
+    <th>ID</th>
+    <th>Nombre</th>
+    <th>Email</th>
+  </tr>
+  <% if (teachers.length === 0) { %>
+    <tr><td colspan="3">No hay docentes</td></tr>
+  <% } else { %>
+    <% teachers.forEach(t => { %>
+      <tr>
+        <td><%= t.id %></td>
+        <td><%= t.nombre %></td>
+        <td><%= t.email %></td>
+      </tr>
+    <% }) %>
+  <% } %>
+</table>

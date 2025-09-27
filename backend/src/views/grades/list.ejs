@@ -1,0 +1,59 @@
+<h2>Notas - <%= course.nombre %> (<%= course.grado %> <%= course.seccion %>)</h2>
+<p>Bimestre: <%= bimestre %></p>
+
+<h3>Evaluaciones</h3>
+<form method="post" action="/grades/assessment">
+  <input type="hidden" name="course_id" value="<%= course.id %>">
+  <input type="hidden" name="bimestre" value="<%= bimestre %>">
+  <label>Nombre:</label><input name="nombre">
+  <label>Peso:</label><input type="number" name="peso" min="1" max="100">
+  <button type="submit">Agregar</button>
+</form>
+
+<ul>
+  <% assessments.forEach(a => { %>
+    <li><%= a.nombre %> (peso <%= a.peso %>%)</li>
+  <% }) %>
+</ul>
+
+<h3>Notas de Estudiantes</h3>
+<form method="post" action="/grades/save">
+  <input type="hidden" name="course_id" value="<%= course.id %>">
+  <input type="hidden" name="bimestre" value="<%= bimestre %>">
+
+  <table border="1" cellpadding="5">
+    <tr>
+      <th>Estudiante</th>
+      <% assessments.forEach(a => { %>
+        <th><%= a.nombre %></th>
+      <% }) %>
+    </tr>
+    <% students.forEach(s => { %>
+      <tr>
+        <td><%= s.nombre %></td>
+        <% assessments.forEach(a => { 
+          const g = grades.find(g => g.assessment_id === a.id && g.student_id === s.id); %>
+          <td>
+            <input type="number" step="0.1" name="notas[][nota]" value="<%= g ? g.nota : '' %>" min="0" max="100">
+            <input type="hidden" name="notas[][assessment_id]" value="<%= a.id %>">
+            <input type="hidden" name="notas[][student_id]" value="<%= s.id %>">
+          </td>
+        <% }) %>
+      </tr>
+    <% }) %>
+  </table>
+  <br>
+  <button type="submit">Guardar Notas</button>
+</form>
+
+<br>
+<h3>Boletas</h3>
+<ul>
+  <% students.forEach(s => { %>
+    <li>
+      <a href="/report-card/<%= s.id %>/<%= bimestre %>" target="_blank">
+        Boleta de <%= s.nombre %>
+      </a>
+    </li>
+  <% }) %>
+</ul>

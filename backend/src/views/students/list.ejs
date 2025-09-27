@@ -1,0 +1,30 @@
+<h2>Lista de Estudiantes</h2>
+
+<% if (message) { %>
+  <p style="color:green;"><%= message %></p>
+<% } %>
+
+<table border="1" cellpadding="5">
+  <tr>
+    <th>ID</th>
+    <th>Código</th>
+    <th>Nombre</th>
+    <th>Grado</th>
+    <th>Sección</th>
+    <th>Email Padre</th>
+  </tr>
+  <% if (students.length === 0) { %>
+    <tr><td colspan="6">No hay estudiantes</td></tr>
+  <% } else { %>
+    <% students.forEach(s => { %>
+      <tr>
+        <td><%= s.id %></td>
+        <td><%= s.codigo %></td>
+        <td><%= s.nombre %></td>
+        <td><%= s.grado %></td>
+        <td><%= s.seccion %></td>
+        <td><%= s.email_padre || '-' %></td>
+      </tr>
+    <% }) %>
+  <% } %>
+</table>
